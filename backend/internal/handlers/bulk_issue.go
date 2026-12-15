@@ -339,10 +339,11 @@ func (h *Handler) executeBulkIssueTx(
 		}
 
 		// RowsAffected == 0: certified concurrently under a different idempotency key.
+		// Use FOR SHARE so InnoDB performs a current read rather than reading the stale REPEATABLE READ snapshot.
 		var existingID int64
 		var existingSerial string
 		if err := tx.QueryRowContext(ctx,
-			`SELECT id, serial_number FROM certificates WHERE tenant_id = ? AND enrollment_id = ?`,
+			`SELECT id, serial_number FROM certificates WHERE tenant_id = ? AND enrollment_id = ? FOR SHARE`,
 			actor.TenantID, cand.EnrollmentID,
 		).Scan(&existingID, &existingSerial); err != nil {
 			return BulkIssueResponse{}, bulkTxError, err
