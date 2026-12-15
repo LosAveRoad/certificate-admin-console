@@ -16,9 +16,9 @@
 
 ## Inline Autocomplete & Export Limitations
 
-- **Inline autocomplete**: Candidate to confirm/update before final submission (e.g., "None used" or disclose IDE autocomplete tool if used).
-- **Snapshot timing limitation**: `ai/sessions/01-coordinator-68247101.jsonl` is captured immediately prior to the git commit that packages `ai/`, so the final assistant reply confirming the commit is not included inside that JSONL snapshot. All planning, design, implementation, code review, debugging, and verification interactions are captured in full.
-- **No external AI tools**: Candidate to confirm/update if any other AI tools were used outside Antigravity.
+- **Inline autocomplete**: None used.
+- **Snapshot timing limitation**: `ai/sessions/01-coordinator-68247101.jsonl` is captured immediately prior to the final git commit packaging `ai/`, so the final assistant reply confirming that commit is not included inside that JSONL snapshot. All planning, design, implementation, code review, debugging, verification, and candidate confirmation interactions are captured in full.
+- **No external AI tools**: None used — only Antigravity (coordinator and subagents listed above) was used during this assessment.
 
 ## Redactions
 
@@ -26,4 +26,4 @@
 
 ## Section 6 Declaration (No AI Assistance)
 
-- [ ] *(Candidate to check upon completing `written-answers.md`)* I confirm that all answers in `written-answers.md` (Section 6) were written entirely by me in my own words, without AI assistance of any kind (including drafting, outlining, summarizing, translating, rephrasing, proofreading, or polishing).
+- [x] I confirm that all answers in `written-answers.md` (Section 6) were written entirely by me in my own words, without AI assistance of any kind (including drafting, outlining, summarizing, translating, rephrasing, proofreading, or polishing).
